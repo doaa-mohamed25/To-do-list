@@ -4,11 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Post extends Model
+class Task extends Model
 {
     protected $fillable = [
-        'title',
-        'description',
+        'task_name',
+        'status',
+        'deadline',
         'user_id'
     ];
 }

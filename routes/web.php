@@ -1,58 +1,30 @@
 <?php
 
-use App\Http\Controllers\PostController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
-//Home
-Route::get('/' , [PostController::class , 'index'])->name('posts.index');
+// ✅ أول ما يفتح الموقع يروح على صفحة login
+Route::get('/', function () {
+    return redirect()->route('login');
+});
 
-//All posts
-Route::get('/posts' , [PostController::class , 'index'])->name('posts.index');
+// ✅ المسارات بعد تسجيل الدخول
+Route::middleware('auth')->group(function () {
+    // الصفحة الرئيسية بعد تسجيل الدخول
+    Route::get('/dashboard', [TaskController::class, 'index'])->name('dashboard');
+    Route::get('/tasks', [TaskController::class , 'index'])->name('tasks.index');
+    Route::post('/tasks', [TaskController::class , 'store'])->name('tasks.store');
+    Route::get('/tasks/{task}/edit', [TaskController::class , 'edit'])->name('tasks.edit');
+    Route::put('/tasks/{task}', [TaskController::class , 'update'])->name('tasks.update');
+    Route::delete('/tasks/{task}', [TaskController::class , 'destroy'])->name('tasks.destroy');
+    Route::post('/tasks/filter', [TaskController::class , 'filter'])->name('tasks.filter');
+    Route::get('/tasks/sort', [TaskController::class , 'sort'])->name('tasks.sort');
 
-//Create post
-Route::get('/posts/create' , [PostController::class , 'create'])->name('posts.create');
+    // البروفايل
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
-//Store a post
-Route::post('/post' , [PostController::class , 'store'])->name('posts.store');
-
-//Edit a post
-Route::get('/posts/{post}/edit' , [PostController::class , 'edit'])->name('posts.edit');
-
-//update an exist post
-Route::put('/posts/{post}' , [PostController::class , 'update'])->name('posts.update');
-
-//Show a post
-Route::get('/posts/{post}' , [PostController::class , 'show'])->name('posts.show');
-
-//Delete a post
-Route::delete('/posts/{post}' ,[PostController::class , 'destroy'])->name('posts.destroy');
-
-
-/**
- * 1- define a new route so the user can access it through browser
- * 2- define a controller that renders a view (function)
- * 3- define the view
- * 4- remove static data from html
- */
-
-
-/**
- *  1-> @yield('ex')
- * 2-> @extends('layouts.app')
- * 3-> @section('ex')
- *        ------
- *     @endsection
- */
-
-
-/**
- * forms
- * @csrf
- * @method('PUT') , @method('DELETE)
- */
-
-
-/**
- * structure of database -> migrations
- * sql -> app/Models
- */
+require __DIR__.'/auth.php';
